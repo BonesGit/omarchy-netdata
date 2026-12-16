@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import "Model.js" as Model
 
 // Interactive GPU utilization chart. Wheel zooms the time window around
@@ -12,11 +13,11 @@ Item {
   property var series: []
   property real windowStart: 0
   property real windowEnd: 0
-  property color lineColor: Color.accent
-  property color secondaryColor: Color.urgent
-  property color gridColor: Color.muted
-  property color textColor: Color.foreground
-  property color crosshairColor: Color.foreground
+  property color lineColor: Commons.Color.accent
+  property color secondaryColor: Commons.Color.urgent
+  property color gridColor: Commons.Color.muted
+  property color textColor: Commons.Color.foreground
+  property color crosshairColor: Commons.Color.foreground
   property string fontFamily: Style.font.family
   property bool live: true
   property bool autoScale: false
@@ -115,7 +116,7 @@ Item {
   function strokeColor(index) {
     if (index === 0) return root.lineColor
     if (index === 1) return root.secondaryColor
-    return Util.alpha(Color.foreground, 0.5)
+    return Util.alpha(Commons.Color.foreground, 0.5)
   }
 
   function finiteValue(v) {
@@ -425,7 +426,7 @@ Item {
     implicitWidth: hoverLabel.implicitWidth + Style.space(10)
     implicitHeight: hoverLabel.implicitHeight + Style.space(6)
     radius: Math.min(Style.cornerRadius, height / 2)
-    color: Color.popups.background
+    color: Commons.Color.popups.background
     border.width: 1
     border.color: Util.alpha(root.textColor, 0.2)
 

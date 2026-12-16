@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -28,8 +29,8 @@ Column {
   property bool enabled: false
   // Resolved from the bar by the Panel (a child component can't see the
   // host's `bar` property on its own).
-  property color fg: Color.foreground
-  property color fgDim: Qt.darker(Color.foreground, 1.4)
+  property color fg: Commons.Color.foreground
+  property color fgDim: Qt.darker(Commons.Color.foreground, 1.4)
   property string fontFam: Style.font.family
 
   readonly property bool hoverActive: chart ? chart.hoverActive : false
@@ -98,9 +99,9 @@ Column {
       temperature: root.temperature
       metricUnits: root.temperature ? "" : root.units
       syncHover: true
-      lineColor: Color.accent
-      secondaryColor: Color.urgent
-      gridColor: Color.muted
+      lineColor: Commons.Color.accent
+      secondaryColor: Commons.Color.urgent
+      gridColor: Commons.Color.muted
       textColor: root.fg
       crosshairColor: root.fg
       fontFamily: root.fontFam

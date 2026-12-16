@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -19,12 +20,12 @@ BarWidget {
   property var netdata: null
 
   readonly property color statusColor: {
-    if (!netdata || !netdata.connected) return Color.muted
+    if (!netdata || !netdata.connected) return Commons.Color.muted
     var key = netdata.status
     if (key === "low") return themeGreen
     if (key === "mid") return themeYellow
     if (key === "high") return themeRed
-    return Color.muted
+    return Commons.Color.muted
   }
   readonly property string hostLabel: netdata ? netdata.hostLabel : Model.hostLabel(Model.configuredHost(root.settings))
   readonly property int matrixColumns: Model.configuredMatrixColumns(root.settings)
@@ -91,7 +92,7 @@ BarWidget {
     if (key === "low") return themeGreen
     if (key === "mid") return themeYellow
     if (key === "high") return themeRed
-    return Qt.rgba(Color.muted.r, Color.muted.g, Color.muted.b, 0.38)
+    return Qt.rgba(Commons.Color.muted.r, Commons.Color.muted.g, Commons.Color.muted.b, 0.38)
   }
 
   implicitWidth: button.implicitWidth
@@ -126,7 +127,7 @@ BarWidget {
       height: Style.space(8)
       color: "transparent"
       border.width: 1
-      border.color: Color.muted
+      border.color: Commons.Color.muted
       anchors.centerIn: parent
     }
 

@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -13,7 +14,7 @@ Panel {
   property var anchorItem: null
   property var hostWidget: null
   property var service: null
-  property color statusColor: Color.muted
+  property color statusColor: Commons.Color.muted
 
   property real windowStart: 0
   property real windowEnd: 0
@@ -22,7 +23,7 @@ Panel {
   property string preset: "live"
 
   readonly property var barIdentity: hostWidget || root
-  readonly property color foreground: bar ? bar.foreground : Color.foreground
+  readonly property color foreground: bar ? bar.foreground : Commons.Color.foreground
   readonly property color dim: Qt.darker(foreground, 1.4)
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
   readonly property string hostText: service ? service.hostLabel : Model.hostLabel(Model.defaultHost())
@@ -244,7 +245,7 @@ Panel {
             radius: root.polling ? width / 2 : 0
             color: root.polling ? root.statusColor : "transparent"
             border.width: root.polling ? 0 : 1
-            border.color: Color.muted
+            border.color: Commons.Color.muted
             anchors.left: parent.left
             anchors.verticalCenter: parent.verticalCenter
 
@@ -257,7 +258,7 @@ Panel {
             id: pollSwitch
             checked: root.polling
             foreground: root.foreground
-            accent: Color.accent
+            accent: Commons.Color.accent
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
             onToggled: if (root.service) root.service.togglePolling()
@@ -282,7 +283,7 @@ Panel {
               width: parent.width
               text: root.hostText
               textFormat: Text.PlainText
-              color: hostClick.containsMouse ? Color.accent : root.foreground
+              color: hostClick.containsMouse ? Commons.Color.accent : root.foreground
               font.family: root.fontFamily
               font.pixelSize: Style.font.title
               font.bold: true
@@ -410,9 +411,9 @@ Panel {
               windowEnd: root.windowEnd
               live: root.live
               syncHover: true
-              lineColor: Color.accent
-              secondaryColor: Color.urgent
-              gridColor: Color.muted
+              lineColor: Commons.Color.accent
+              secondaryColor: Commons.Color.urgent
+              gridColor: Commons.Color.muted
               textColor: root.foreground
               crosshairColor: root.foreground
               fontFamily: root.fontFamily
@@ -498,7 +499,7 @@ Panel {
             focusable: false
             foreground: root.foreground
             background: "transparent"
-            accent: Color.accent
+            accent: Commons.Color.accent
             fontFamily: root.fontFamily
             fontSize: Style.font.caption
             value: root.preset
